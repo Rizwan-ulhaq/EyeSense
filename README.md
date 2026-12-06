@@ -6,6 +6,17 @@ at the point of care instead of after a full workup. It compares nine
 transfer learning models on the same data and serves the best one in a
 Flask web app with Grad-CAM explanations.
 
+## Background
+
+EyeSense is based on an original study of conjunctivitis classification
+that compared seven transfer learning models on a dataset of 3,843 eye
+images across five classes. In that study DenseNet-121 achieved the best
+accuracy, 94.6%.
+
+The experiments in this repository are a fresh implementation built on
+publicly available data (2,388 images, four classes); their measured
+results are reported under Results below.
+
 ## How it works
 
 - Images are resized to 224×224 and split stratified 70/15/15
