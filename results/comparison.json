@@ -1,0 +1,92 @@
+[
+  {
+    "model": "densenet121",
+    "val_accuracy": 0.7486,
+    "test_accuracy": 0.7577,
+    "test_macro_f1": 0.7212,
+    "test_auc": 0.9181,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 522.2
+  },
+  {
+    "model": "resnet50",
+    "val_accuracy": 0.7346,
+    "test_accuracy": 0.7632,
+    "test_macro_f1": 0.7334,
+    "test_auc": 0.9205,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 494.0
+  },
+  {
+    "model": "vgg16",
+    "val_accuracy": 0.7346,
+    "test_accuracy": 0.7382,
+    "test_macro_f1": 0.6939,
+    "test_auc": 0.9142,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 907.3
+  },
+  {
+    "model": "mobilenet_v2",
+    "val_accuracy": 0.7514,
+    "test_accuracy": 0.7354,
+    "test_macro_f1": 0.6787,
+    "test_auc": 0.9141,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 179.7
+  },
+  {
+    "model": "efficientnet_b0",
+    "val_accuracy": 0.7486,
+    "test_accuracy": 0.7994,
+    "test_macro_f1": 0.757,
+    "test_auc": 0.9201,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 209.1
+  },
+  {
+    "model": "inception_v3",
+    "val_accuracy": 0.6927,
+    "test_accuracy": 0.6546,
+    "test_macro_f1": 0.5874,
+    "test_auc": 0.8755,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 326.3
+  },
+  {
+    "model": "resnet101",
+    "val_accuracy": 0.7626,
+    "test_accuracy": 0.7493,
+    "test_macro_f1": 0.7185,
+    "test_auc": 0.907,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 773.9
+  },
+  {
+    "model": "convnext_tiny",
+    "val_accuracy": 0.7458,
+    "test_accuracy": 0.7967,
+    "test_macro_f1": 0.7584,
+    "test_auc": 0.9264,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 614.1
+  },
+  {
+    "model": "vit_b_16",
+    "val_accuracy": 0.7849,
+    "test_accuracy": 0.7967,
+    "test_macro_f1": 0.7584,
+    "test_auc": 0.9371,
+    "protocol": "frozen backbone, trained head",
+    "seconds": 1663.6
+  },
+  {
+    "model": "efficientnet_b0 (fine-tuned)",
+    "val_accuracy": 0.6425,
+    "test_accuracy": 0.7019,
+    "test_macro_f1": 0.6041,
+    "test_auc": 0.8937,
+    "protocol": "last block unfrozen, 4 epochs",
+    "seconds": null
+  }
+]

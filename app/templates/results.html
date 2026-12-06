@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}EyeSense — Results{% endblock %}
+{% block heading %}Results{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Seven-model comparison</h2>
+  <p class="note">Same stratified splits for every backbone. Frozen-backbone
+  rows train a classification head on extracted features; the best backbone
+  was also fine-tuned with its last block unfrozen.</p>
+  <div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>Model</th><th>Protocol</th><th>Val accuracy</th>
+      <th>Test accuracy</th><th>Test macro F1</th><th>Test AUC</th></tr></thead>
+    <tbody>
+    {% for r in payload.comparison %}
+      <tr {% if payload.best and r.model.startswith(payload.best.backbone) %}class="best-row"{% endif %}>
+        <td>{{ r.model }}</td><td>{{ r.protocol }}</td>
+        <td>{{ '%.4f'|format(r.val_accuracy) }}</td>
+        <td>{{ '%.4f'|format(r.test_accuracy) }}</td>
+        <td>{{ '%.4f'|format(r.test_macro_f1) }}</td>
+        <td>{{ '%.4f'|format(r.test_auc) if r.test_auc is not none else '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+{% if payload.best %}
+<section class="panel">
+  <h2>Best model — {{ payload.best.backbone }} ({{ payload.best.variant }})</h2>
+  <p>Test accuracy {{ '%.4f'|format(payload.best.accuracy) }} ·
+     macro F1 {{ '%.4f'|format(payload.best.macro_f1) }}
+     {% if payload.best.auc %} · AUC {{ '%.4f'|format(payload.best.auc) }}{% endif %}</p>
+  <p>Per-class recall:
+    {% for cls, v in payload.best.per_class_recall.items() %}
+      {{ cls }} {{ '%.3f'|format(v) }}{% if not loop.last %} · {% endif %}
+    {% endfor %}</p>
+  <div class="side-by-side">
+    <figure>
+      <img src="{{ url_for('figure', name='confusion_matrix.png') }}" alt="Confusion matrix">
+      <figcaption>Confusion matrix, held-out test split</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ url_for('figure', name='gradcam_0.png') }}" alt="Grad-CAM example">
+      <figcaption>Grad-CAM on a real test image</figcaption>
+    </figure>
+  </div>
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>Dataset</h2>
+  <div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>Class</th><th>Train</th><th>Val</th><th>Test</th><th>Total</th></tr></thead>
+    <tbody>
+    {% for cls, c in payload.class_counts.items() %}
+      <tr><td>{{ cls }}</td><td>{{ c.train }}</td><td>{{ c.val }}</td>
+          <td>{{ c.test }}</td><td>{{ c.total }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Taxonomy targets not covered by the trained model are listed
+  on the About page.</p>
+</section>
+{% endblock %}

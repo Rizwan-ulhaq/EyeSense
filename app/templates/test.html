@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}EyeSense — Test an image{% endblock %}
+{% block heading %}Test it yourself{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="test-grid">
+    <div>
+      <h2>Image</h2>
+      <div id="dropzone" class="dropzone">
+        <p>Drop an eye image here, or</p>
+        <label class="button" for="image-input">Choose a file</label>
+        <input type="file" id="image-input" accept="image/*" hidden>
+        <button type="button" class="button ghost" id="camera-btn">Use camera</button>
+      </div>
+      <video id="camera" autoplay playsinline hidden></video>
+      <div class="camera-actions" hidden id="camera-actions">
+        <button type="button" class="button" id="capture-btn">Capture</button>
+        <button type="button" class="button ghost" id="camera-stop-btn">Close camera</button>
+      </div>
+      <canvas id="canvas" hidden></canvas>
+      <img id="preview" class="preview" alt="Selected image preview" hidden>
+      <p><button type="button" class="button analyse" id="analyse-btn" disabled>Analyse</button></p>
+      <p id="status" class="status"></p>
+    </div>
+    <div>
+      <h2>Result</h2>
+      <div id="result-empty" class="empty">No analysis yet. Choose an image and press Analyse.</div>
+      <div id="result" hidden>
+        <p class="prediction" id="prediction"></p>
+        <p class="confidence" id="confidence"></p>
+        <div id="prob-bars"></div>
+        <div class="side-by-side">
+          <figure>
+            <img id="original-img" alt="Uploaded image">
+            <figcaption>Image</figcaption>
+          </figure>
+          <figure>
+            <img id="gradcam-img" alt="Grad-CAM heatmap overlay">
+            <figcaption>Grad-CAM — where the model looked</figcaption>
+          </figure>
+        </div>
+        <p class="note" id="taxonomy-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/test.js') }}"></script>
+{% endblock %}

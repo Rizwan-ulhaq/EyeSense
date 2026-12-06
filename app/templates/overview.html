@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}EyeSense — Overview{% endblock %}
+{% block heading %}Overview{% endblock %}
+{% block content %}
+<section class="cards">
+  <div class="card">
+    <p class="card-label">Best model test accuracy</p>
+    <p class="card-value"><span class="counter" id="stat-accuracy" data-suffix="%">–</span></p>
+    <p class="card-sub" id="stat-backbone">held-out test split</p>
+  </div>
+  <div class="card">
+    <p class="card-label">Macro F1</p>
+    <p class="card-value"><span class="counter" id="stat-f1">–</span></p>
+    <p class="card-sub">held-out test split</p>
+  </div>
+  <div class="card">
+    <p class="card-label">Images in dataset</p>
+    <p class="card-value"><span class="counter" id="stat-images">–</span></p>
+    <p class="card-sub">deduplicated, stratified splits</p>
+  </div>
+  <div class="card">
+    <p class="card-label">Backbones compared</p>
+    <p class="card-value"><span class="counter" id="stat-models">7</span></p>
+    <p class="card-sub">same splits, same protocol</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>What EyeSense does</h2>
+  <p>EyeSense classifies an eye image into the conjunctivitis types from the
+  target taxonomy — viral, bacterial, allergic and Giant Papillary — or
+  healthy. Seven ImageNet-pretrained backbones were trained under the same
+  protocol and compared on a held-out test split; the best one is served
+  here with Grad-CAM explanations. Class coverage of the current model is
+  stated plainly in the Results view.</p>
+  <p><a class="button" href="{{ url_for('test_page') }}">Test an image</a>
+     <a class="button ghost" href="{{ url_for('results_page') }}">See the results</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

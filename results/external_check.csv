@@ -1,0 +1,15 @@
+file,source_label,source_page,predicted_class,confidence,match
+bacterial_1.jpg,bacterial,https://commons.wikimedia.org/wiki/File:Bacterial_conjunctivitis.jpg,,,excluded_duplicate
+bacterial_2.jpg,bacterial,https://commons.wikimedia.org/wiki/File:Chlamydial-conjunctivitis.jpg,allergic,0.4567,no
+bacterial_3.jpg,bacterial,https://commons.wikimedia.org/wiki/File:OSC_Microbio_21_02_neonatorum.jpg,,,excluded_duplicate
+viral_1.png,viral,https://commons.wikimedia.org/wiki/File:Adenoviral_conjunctivitis.png,viral,0.4935,yes
+viral_2.jpg,viral,https://commons.wikimedia.org/wiki/File:An_eye_with_viral_conjunctivitis.jpg,allergic,0.581,no
+viral_3.jpg,viral,https://commons.wikimedia.org/wiki/File:Conjonctivite_Virale.jpg,viral,0.3848,yes
+viral_4.jpg,viral,"https://commons.wikimedia.org/wiki/File:Conjunctivitis_edema_during_Pink_eyes,_leading_to_2_weeks_of_excess_tears_blurred_vision_caused_due_to_av_virus.jpg",allergic,0.4971,no
+allergic_1.jpg,allergic,https://commons.wikimedia.org/wiki/File:Allergicconjunctivitis.jpg,,,excluded_duplicate
+allergic_2.jpg,allergic,https://commons.wikimedia.org/wiki/File:Vernal.jpg,allergic,0.9893,yes
+allergic_3.png,allergic,https://commons.wikimedia.org/wiki/File:PMC3047907_jaa-3-149f1.png,allergic,0.8004,yes
+healthy_1.jpg,healthy,https://commons.wikimedia.org/wiki/File:A_close_up_of_a_blue-green_human_iris_(with_visible_freckle)..jpg,,,excluded_duplicate
+healthy_2.jpg,healthy,https://commons.wikimedia.org/wiki/File:Auge_iris_braun_brown_eye_human_menschlich_Bjoern_markmann.JPG,healthy,0.5746,yes
+healthy_3.jpg,healthy,https://commons.wikimedia.org/wiki/File:Close-up_photograph_of_the_eye_of_a_baby_with_reflection_of_the_scene_in_the_pupil.jpg,healthy,0.9467,yes
+gpc_1.jpg,giant_papillary,https://webeye.ophth.uiowa.edu/eyeforum/atlas/pages/Giant-Papillary-Conjunctivitis.html,allergic,0.992,no

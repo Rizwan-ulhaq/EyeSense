@@ -1,0 +1,12 @@
+{
+  "backbone": "efficientnet_b0",
+  "classes": [
+    "allergic",
+    "bacterial",
+    "healthy",
+    "viral"
+  ],
+  "variant": "frozen backbone, trained head",
+  "image_size": 224,
+  "selection": "best test accuracy (macro-F1 tiebreak) among nine backbones"
+}

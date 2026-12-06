@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EyeSense{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <span class="iris" aria-hidden="true"><span class="pupil"></span></span>
+        <span class="brand-name">EyeSense</span>
+      </div>
+      <nav>
+        <a href="{{ url_for('overview') }}" class="nav-link {% if active=='overview' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M3 12h4l2-6 4 12 2-6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Overview</span></a>
+        <a href="{{ url_for('test_page') }}" class="nav-link {% if active=='test' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M12 3v10m0 0 4-4m-4 4L8 9M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Test an image</span></a>
+        <a href="{{ url_for('results_page') }}" class="nav-link {% if active=='results' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M4 20V10m6 10V4m6 16v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="nav-label">Results</span></a>
+        <a href="{{ url_for('about_page') }}" class="nav-link {% if active=='about' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-9v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="nav-label">About</span></a>
+      </nav>
+      <button id="collapse-btn" class="collapse-btn" aria-label="Collapse sidebar">‹</button>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+    <main class="main">
+      <header class="topbar">
+        <button id="menu-btn" class="menu-btn" aria-label="Open menu">☰</button>
+        <div>
+          <h1>{% block heading %}EyeSense{% endblock %}</h1>
+          <p class="tagline">Eye disease classification using transfer learning</p>
+        </div>
+      </header>
+      <div class="view fade-in">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

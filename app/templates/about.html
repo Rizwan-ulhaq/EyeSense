@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}EyeSense — About{% endblock %}
+{% block heading %}About{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Target taxonomy</h2>
+  <ul class="taxonomy">
+    {% for cls, label in labels.items() %}
+    <li><strong>{{ label }}</strong> <span class="tag">{{ cls }}</span></li>
+    {% endfor %}
+  </ul>
+  <h2>How it works</h2>
+  <p>Images are resized to 224×224 and normalised with ImageNet statistics.
+  Seven pretrained backbones — DenseNet-121, ResNet-50, VGG-16, MobileNetV2,
+  EfficientNet-B0, InceptionV3 and ResNet-101 — are compared under one
+  protocol: a classification head trained on frozen-backbone features, then
+  the best backbone fine-tuned with its last block unfrozen. Grad-CAM
+  highlights the regions behind each prediction.</p>
+  <h2>Limitations</h2>
+  <p>The current model is trained on the classes that could be labelled
+  genuinely from public data. Separate viral and bacterial classes, and a
+  Giant Papillary class, could not be sourced from a public dataset that is
+  downloadable without account credentials, so the served model does not
+  cover them yet. The pipeline supports all five classes; adding labelled
+  data for the missing classes is the next step.</p>
+</section>
+{% endblock %}

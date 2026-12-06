@@ -1,0 +1,45 @@
+{
+  "backbone": "efficientnet_b0",
+  "variant": "frozen backbone, trained head",
+  "accuracy": 0.7994428969359332,
+  "macro_f1": 0.7569917440660474,
+  "per_class_recall": {
+    "allergic": 0.6822429906542056,
+    "bacterial": 0.65,
+    "healthy": 0.9305555555555556,
+    "viral": 0.7613636363636364
+  },
+  "confusion_matrix": [
+    [
+      73,
+      3,
+      4,
+      27
+    ],
+    [
+      5,
+      13,
+      0,
+      2
+    ],
+    [
+      3,
+      1,
+      134,
+      6
+    ],
+    [
+      16,
+      2,
+      3,
+      67
+    ]
+  ],
+  "support": {
+    "allergic": 107,
+    "bacterial": 20,
+    "healthy": 144,
+    "viral": 88
+  },
+  "auc": 0.9201273396846059
+}
