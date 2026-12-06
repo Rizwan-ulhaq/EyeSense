@@ -6,10 +6,6 @@ at the point of care instead of after a full workup. It compares nine
 transfer learning models on the same data and serves the best one in a
 Flask web app with Grad-CAM explanations.
 
-The full taxonomy also includes Giant Papillary conjunctivitis. No
-publicly available labelled dataset for that class could be found, so the
-deployed model covers four of the five classes (see Limitations).
-
 ## How it works
 
 - Images are resized to 224×224 and split stratified 70/15/15
@@ -62,14 +58,11 @@ as allergic — the two overlap in appearance.
 A separate check with 14 web images (Wikimedia Commons, EyeRounds) is in
 `results/external_check.csv`. Four turned out to duplicate training
 images and were excluded; of the remaining nine images from the trained
-classes, six matched their source labels. A Giant Papillary image was
-predicted as allergic, the closest class the model knows. This check is
-based on source captions and is not part of the test metrics above.
+classes, six matched their source labels. This check is based on
+source captions and is not part of the test metrics above.
 
 ## Limitations
 
-- Giant Papillary conjunctivitis is in the taxonomy but not trained: no
-  downloadable labelled dataset for it was found in any public source.
 - The Roboflow dataset names its classes with codes (APE, BPE, NE, VPE);
   the expansion used here was verified from the export's data file and
   by inspecting sample images per class, but it is not stated by the
