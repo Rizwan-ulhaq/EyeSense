@@ -1,15 +1,6 @@
 # EyeSense — Eye Disease Classification using Transfer Learning
 EyeSense classifies eye photographs into types of conjunctivitis — viral, bacterial, allergic and Giant Papillary — plus healthy eyes, so the likely type is available at the point of care instead of after a full workup. Seven transfer learning models were trained and compared on the same data, and the best one is served in a Flask web app with Grad-CAM explanations.
 
-
-Seven pretrained models are fine-tuned and compared on the same split, using accuracy and macro-F1.
-•
-
-•
-On the Test view of the web app an image can be uploaded or captured from the camera; the result shows the predicted class, confidence, per-class probabilities and a Grad-CAM heatmap.
-Results
-DenseNet-121 achieved the best accuracy of the seven models compared
-
 ## How it works
 
 - Images are resized to 224×224 and split stratified 70/15/15
@@ -27,7 +18,6 @@ DenseNet-121 achieved the best accuracy of the seven models compared
   shows the predicted class, confidence, per-class probabilities and a
   Grad-CAM heatmap.
 - DenseNet-121 performed best and is the deployed model, with 94.6% accuracy on the held-out test set.
-- 
 
 ## Dataset
 
